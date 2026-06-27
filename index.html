@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>今日待办</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <span class="version-badge" aria-label="当前版本">V1</span>
+
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Personal Tasks</p>
+          <h1>今日待办</h1>
+          <p class="date-text" id="todayText">今天</p>
+        </div>
+
+        <section class="stats" aria-label="任务统计">
+          <div class="stat-item">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">总数</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="doneCount">0</span>
+            <span class="stat-label">完成</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="leftCount">0</span>
+            <span class="stat-label">剩余</span>
+          </div>
+        </section>
+      </header>
+
+      <section class="task-composer" aria-label="添加待办">
+        <form id="todoForm" class="composer-form">
+          <label class="input-label" for="todoInput">新任务</label>
+          <div class="input-row">
+            <input
+              id="todoInput"
+              type="text"
+              placeholder="输入新的待办事项..."
+              autocomplete="off"
+              maxlength="80"
+            />
+            <button class="primary-button" type="submit">添加</button>
+          </div>
+
+          <div class="priority-row" role="group" aria-label="优先级">
+            <span>优先级</span>
+            <label class="choice">
+              <input type="radio" name="priority" value="normal" checked />
+              <span>普通</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="priority" value="important" />
+              <span>重要</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="筛选任务">
+        <div class="filter-tabs" role="tablist" aria-label="任务筛选">
+          <button class="filter-button active" type="button" data-filter="all">全部</button>
+          <button class="filter-button" type="button" data-filter="active">进行中</button>
+          <button class="filter-button" type="button" data-filter="completed">已完成</button>
+          <button class="filter-button" type="button" data-filter="important">重要</button>
+        </div>
+
+        <button class="clear-button" id="clearDoneButton" type="button">清除已完成</button>
+      </section>
+
+      <section class="task-panel" aria-label="待办列表">
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">今天还没有任务</p>
+          <p class="empty-copy">添加第一件要完成的事吧</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
