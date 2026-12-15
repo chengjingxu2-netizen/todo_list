@@ -41,7 +41,18 @@ function formatTime(isoDate) {
 function loadTasks() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    state.tasks = saved ? JSON.parse(saved) : [];
+    const parsed = saved ? JSON.parse(saved) : [];
+    state.tasks = Array.isArray(parsed)
+      ? parsed.filter((task) =>
+          task &&
+          typeof task.id === "string" &&
+          typeof task.title === "string" &&
+          typeof task.completed === "boolean" &&
+          typeof task.important === "boolean" &&
+          typeof task.createdAt === "string" &&
+          Number.isFinite(Date.parse(task.createdAt)),
+        )
+      : [];
   } catch {
     state.tasks = [];
   }
